@@ -1,3 +1,7 @@
+# 0.1.9
+
+- Bumped `syn` internal version to 3.x.
+
 # 0.1.8
 
 - Added support for `concat!` directly in the format string.

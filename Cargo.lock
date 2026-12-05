@@ -4,7 +4,7 @@ version = 3
 
 [[package]]
 name = "aformat"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "aformat-macros",
  "to-arraystring",
@@ -14,7 +14,7 @@ dependencies = [
 
 [[package]]
 name = "aformat-macros"
-version = "0.1.6"
+version = "0.1.9"
 dependencies = [
  "bytestring",
  "proc-macro2",
