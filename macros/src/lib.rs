@@ -47,7 +47,7 @@ enum Piece {
 }
 
 impl Piece {
-    fn new_arg_dedupe(new_ident: Ident, existing_pieces: &[Piece]) -> Self {
+    fn new_arg_dedupe(new_ident: &Ident, existing_pieces: &[Piece]) -> Self {
         let expr = ident_to_expr(new_ident.clone());
         let new_ident = format_ident!("arg_{new_ident}");
 
@@ -94,10 +94,10 @@ impl quote::ToTokens for Piece {
             Self::Literal(str) if str.is_empty() => {}
             Self::Literal(str) => {
                 let str: &str = str;
-                quote!(out.push_str(#str);).to_tokens(tokens)
+                quote!(out.push_str(#str);).to_tokens(tokens);
             }
             Self::Argument { ident, .. } | Self::ArgumentRef { ident } => {
-                quote!(out.push_str(#ident.as_str());).to_tokens(tokens)
+                quote!(out.push_str(#ident.as_str());).to_tokens(tokens);
             }
         }
     }
@@ -161,7 +161,7 @@ impl syn::parse::Parse for Arguments {
         let unterminated_fmt = move || create_err("Unterminated format argument");
 
         let format_string = ByteString::from(format_str.value());
-        let mut current: &str = &*format_string;
+        let mut current: &str = &format_string;
 
         let mut str_base_len = 0;
         let mut pieces = Vec::new();
@@ -183,10 +183,10 @@ impl syn::parse::Parse for Arguments {
                 let argument = input.parse::<syn::Expr>()?;
                 if input.parse::<Option<Token![,]>>()?.is_none() && !input.is_empty() {
                     return Err(Error::new(input.span(), "Missing argument seperator (`,`)"));
-                };
+                }
 
                 if let Some(ident) = expr_to_ident(&argument) {
-                    Piece::new_arg_dedupe(ident.clone(), &pieces)
+                    Piece::new_arg_dedupe(ident, &pieces)
                 } else {
                     Piece::Argument {
                         expr: argument,
@@ -195,7 +195,7 @@ impl syn::parse::Parse for Arguments {
                 }
             } else {
                 let new_ident = Ident::new(arg_name, format_str.span());
-                Piece::new_arg_dedupe(new_ident, &pieces)
+                Piece::new_arg_dedupe(&new_ident, &pieces)
             };
 
             current = rest;

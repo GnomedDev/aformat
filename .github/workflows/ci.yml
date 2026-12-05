@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install latest toolchain
         run: rustup toolchain add stable
@@ -21,10 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install MSRV toolchain
         run: rustup toolchain add 1.79
+
+      - name: Pin to minimum versions
+        env:
+            RUSTC_BOOTSTRAP: 1
+        run: cargo update -Z minimal-versions
 
       - name: Run Cargo test on MSRV
         run: cargo +1.79 test
@@ -33,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install latest toolchain
         run: rustup toolchain add stable
@@ -45,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install latest toolchain
         run: rustup toolchain add stable
